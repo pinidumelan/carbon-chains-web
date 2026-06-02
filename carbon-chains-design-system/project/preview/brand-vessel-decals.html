@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Vessel decals</title>
+<link rel="stylesheet" href="../colors_and_type.css"><link rel="stylesheet" href="_base.css">
+<style>
+  body { padding: 24px; background: var(--bg-paper-3); }
+  .label { font-family: var(--font-sans); font-size: 10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color: var(--fg-3); margin-bottom: 8px; }
+  .hull { padding: 28px 36px; margin-bottom: 18px; display:flex; align-items:center; gap: 28px; }
+  .hull.light { background: #E8EAED; }
+  .hull.dark  { background: #0F1115; }
+  .wordmark { height: 14px; display:block; }
+  .wordmark.lg { height: 26px; }
+  .mark { display:block; }
+  .meta { font-family: var(--font-mono); font-size: 11px; color: var(--fg-3); letter-spacing:.08em; text-transform:uppercase; }
+  .hull.dark .meta { color: #8A939C; }
+  .note { font-family: var(--font-mono); font-size: 11px; color: var(--fg-3); margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--rule-hair); }
+</style></head><body>
+<div class="label">Light hull · mono ink wordmark · 250 / 500 / 1000 / 2000 mm widths</div>
+<div class="hull light">
+  <img class="wordmark" src="../assets/logo-carbon-chains.svg" style="height:12px"/>
+  <img class="wordmark" src="../assets/logo-carbon-chains.svg" style="height:18px"/>
+  <img class="wordmark lg" src="../assets/logo-carbon-chains.svg"/>
+  <img class="wordmark" src="../assets/logo-carbon-chains.svg" style="height:40px"/>
+</div>
+<div class="label">Dark hull · mono paper-white wordmark</div>
+<div class="hull dark">
+  <img class="wordmark" src="../assets/logo-carbon-chains-reverse.svg" style="height:12px"/>
+  <img class="wordmark" src="../assets/logo-carbon-chains-reverse.svg" style="height:18px"/>
+  <img class="wordmark lg" src="../assets/logo-carbon-chains-reverse.svg"/>
+  <img class="wordmark" src="../assets/logo-carbon-chains-reverse.svg" style="height:40px"/>
+</div>
+<div class="label">Pictogram mark — alternate for narrow placements</div>
+<div class="hull light" style="gap:36px">
+  <img class="mark" src="../assets/logo-mark.svg" style="height:32px"/>
+  <img class="mark" src="../assets/logo-mark.svg" style="height:48px"/>
+  <img class="mark" src="../assets/logo-mark.svg" style="height:72px"/>
+  <span class="meta">No amber · UV-fades on hulls</span>
+</div>
+<div class="note">Apply: cut-vinyl, 5 yr marine grade. Ink #0F1115 or paper #F4F1EA only. Never amber, never lime.</div>
+</body></html>

@@ -1,0 +1,19 @@
+# Original CAD exports — already copied with canonical names to assets/models/
+3d models/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Local Claude preview cache
+.claude/transcripts/
+.claude/runs/
+
+# Logs
+*.log

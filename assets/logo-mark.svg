@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  
+  <rect x="0" y="0" width="200" height="200" fill="#0F1115"></rect>
+  
+  <path d="M85 40 H45 A25 25 0 0 0 20 65 V135 A25 25 0 0 0 45 160 H85 V130 H50 V70 H85 Z" fill="#F4F1EA"></path>
+  
+  <path d="M115 40 H155 A25 25 0 0 1 180 65 V135 A25 25 0 0 1 155 160 H115 V130 H150 V70 H115 Z" fill="#F4F1EA"></path>
+  
+  <rect x="80" y="92" width="40" height="16" fill="#E07A1F"></rect>
+</svg>

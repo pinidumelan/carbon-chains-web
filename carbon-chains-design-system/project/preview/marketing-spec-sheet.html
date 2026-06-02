@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Spec sheet — Grade R4 stud-link</title>
+<link rel="stylesheet" href="../colors_and_type.css"><link rel="stylesheet" href="_base.css">
+<style>
+  body { margin: 0; background: #5C6670; padding: 20px; font-family: var(--font-sans); }
+  .sheet {
+    width: 794px; min-height: 1123px; /* A4 @ 96dpi */
+    background: var(--bg-paper);
+    margin: 0 auto;
+    padding: 48px 56px;
+    position: relative;
+  }
+  /* Top rule + masthead */
+  .masthead { display:flex; align-items:flex-end; justify-content: space-between; padding-bottom: 14px; border-bottom: 2px solid var(--rule-strong); }
+  .masthead .lhs img { height: 16px; display:block; }
+  .masthead .doc { font-family: var(--font-sans); font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--fg-3); text-align: right; }
+  .masthead .doc strong { display:block; font-size:11px; color: var(--fg-1); margin-top: 2px; }
+
+  /* Title block */
+  .title { margin: 28px 0 24px; }
+  .title .kicker { font-family: var(--font-mono); font-size: 11px; color: var(--fg-3); text-transform: uppercase; letter-spacing: .14em; margin-bottom: 8px; }
+  .title h1 { font-family: var(--font-display); font-weight: 900; font-size: 56px; line-height: .92; letter-spacing: -.02em; text-transform: uppercase; margin: 0; color: var(--fg-1); }
+  .title h2 { font-family: var(--font-display-condensed); font-weight: 700; font-size: 22px; letter-spacing: .04em; text-transform: uppercase; color: var(--fg-2); margin: 6px 0 0; }
+
+  /* Hero band */
+  .hero {
+    height: 220px;
+    background: linear-gradient(135deg, #1A1D22 0%, #0F1115 60%, #2A2E34 100%);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 32px;
+    border: 1px solid var(--rule-strong);
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(244,241,234,.04) 0 1px, transparent 1px 8px),
+      radial-gradient(ellipse at 70% 50%, rgba(244,241,234,.08), transparent 60%);
+  }
+  .hero .lbl { position: absolute; left: 16px; top: 16px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #8A939C; }
+  .hero .lbl strong { color: var(--cc-paper-200); }
+  .hero .cartouche {
+    position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+    width: 110px; height: 70px;
+    border: 1.5px solid var(--cc-paper-200);
+    border-radius: 50%/50%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; color: var(--cc-paper-200);
+  }
+  .hero .cartouche .top { font-family: var(--font-sans); font-size:7px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; opacity: .7; }
+  .hero .cartouche .mark { font-family: var(--font-display-condensed); font-weight: 700; font-size: 20px; letter-spacing:.04em; }
+  .hero .cartouche .sub { font-family: var(--font-mono); font-size: 8px; letter-spacing: .1em; opacity: .7; }
+
+  /* Two-column body */
+  .cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; margin-bottom: 32px; }
+  .desc h3 { font-family: var(--font-display-condensed); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-1); margin: 0 0 8px; padding-top: 8px; border-top: 2px solid var(--rule-strong); }
+  .desc p { font-family: var(--font-sans); font-size: 11.5px; line-height: 1.55; color: var(--fg-2); margin: 0 0 12px; }
+
+  /* Spec list */
+  .specs { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 2px solid var(--rule-strong); padding-top: 8px; }
+  .specs h3 { font-family: var(--font-display-condensed); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-1); margin: 0 0 8px; }
+  .specs .row { display: grid; grid-template-columns: 1fr auto; padding: 7px 0; border-bottom: 1px solid var(--rule-hair); }
+  .specs .row .k { font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-3); text-transform: uppercase; letter-spacing: .08em; }
+  .specs .row .v { font-family: var(--font-mono); font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--fg-1); font-weight: 600; }
+
+  /* Tabular data */
+  .table { width: 100%; border-collapse: collapse; margin-bottom: 28px; }
+  .table caption { text-align: left; font-family: var(--font-display-condensed); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-1); margin-bottom: 8px; padding-top: 8px; border-top: 2px solid var(--rule-strong); }
+  .table thead th { font-family: var(--font-sans); font-size: 9.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-3); text-align: right; padding: 6px 10px; border-bottom: 1.5px solid var(--rule-strong); background: var(--bg-paper-2); }
+  .table thead th:first-child { text-align: left; }
+  .table tbody td { font-family: var(--font-mono); font-size: 11px; font-variant-numeric: tabular-nums; color: var(--fg-1); padding: 7px 10px; border-bottom: 1px solid var(--rule-hair); text-align: right; }
+  .table tbody td:first-child { text-align: left; font-weight: 600; }
+  .table tbody tr:nth-child(even) { background: var(--bg-paper-2); }
+
+  /* Footer */
+  .foot { position: absolute; left: 56px; right: 56px; bottom: 32px; display:flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1.5px solid var(--rule-strong); font-family: var(--font-mono); font-size: 10px; color: var(--fg-3); text-transform: uppercase; letter-spacing: .1em; }
+  .foot .page { font-variant-numeric: tabular-nums; }
+  .foot .stamp { display:flex; gap: 8px; align-items: center; }
+  .foot .swatch { width: 8px; height: 8px; background: var(--cc-amber-500); }
+</style></head><body>
+<div class="sheet">
+  <div class="masthead">
+    <div class="lhs"><img src="../assets/logo-carbon-chains.svg" alt=""/></div>
+    <div class="doc">Document <strong>SS-R4-STUD · Rev 04 · 2026-03-12</strong></div>
+  </div>
+
+  <div class="title">
+    <div class="kicker">Spec sheet · Offshore mooring chain</div>
+    <h1>Grade R4<br/>Stud-link chain</h1>
+    <h2>Ø 76 mm – Ø 162 mm · IACS W22 · Lloyd's-classified</h2>
+  </div>
+
+  <div class="hero">
+    <div class="lbl">PRODUCT <strong>CC-R4-STUD-Ø107</strong></div>
+    <div class="cartouche">
+      <div class="top">Classified</div>
+      <div class="mark">LR</div>
+      <div class="sub">IACS W22</div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="desc">
+      <h3>Description</h3>
+      <p>R4 stud-link chain is forged from low-alloy carbon-manganese steel, quench-and-tempered to deliver an MBL exceeding 1,750 kN at Ø 107 mm. The studded link geometry resists fatigue from cyclic tensile loading and prevents twist under offshore mooring conditions.</p>
+      <p>Every length is proof-loaded to 70 % of MBL, ultrasonically tested, and stamped with cast number, heat number, and certificate ID. Galvanised or black-mill finishes available; rated for service down to −20 °C.</p>
+    </div>
+    <div class="specs">
+      <h3>At a glance</h3>
+      <div class="row"><span class="k">Grade</span><span class="v">R4</span></div>
+      <div class="row"><span class="k">Type</span><span class="v">Stud-link</span></div>
+      <div class="row"><span class="k">Diameter range</span><span class="v">76 – 162 mm</span></div>
+      <div class="row"><span class="k">Min. breaking load</span><span class="v">1,754 kN</span></div>
+      <div class="row"><span class="k">Proof load</span><span class="v">1,228 kN</span></div>
+      <div class="row"><span class="k">Mass</span><span class="v">230 kg / m</span></div>
+      <div class="row"><span class="k">Finish</span><span class="v">Galv / Black</span></div>
+      <div class="row"><span class="k">Certification</span><span class="v">LR · DNV · ABS</span></div>
+    </div>
+  </div>
+
+  <table class="table">
+    <caption>Dimensional &amp; load data — Ø 76 to 162 mm</caption>
+    <thead><tr>
+      <th>Diameter</th><th>Proof load</th><th>MBL</th><th>Mass / m</th><th>Length / unit</th><th>Cert</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>Ø 76 mm</td><td>624 kN</td><td>891 kN</td><td>116 kg</td><td>27.5 m</td><td>LR · DNV</td></tr>
+      <tr><td>Ø 84 mm</td><td>761 kN</td><td>1,087 kN</td><td>141 kg</td><td>27.5 m</td><td>LR · DNV</td></tr>
+      <tr><td>Ø 92 mm</td><td>910 kN</td><td>1,300 kN</td><td>170 kg</td><td>27.5 m</td><td>LR · DNV</td></tr>
+      <tr><td>Ø 102 mm</td><td>1,118 kN</td><td>1,597 kN</td><td>209 kg</td><td>27.5 m</td><td>LR · DNV · ABS</td></tr>
+      <tr><td>Ø 107 mm</td><td>1,228 kN</td><td>1,754 kN</td><td>230 kg</td><td>27.5 m</td><td>LR · DNV · ABS</td></tr>
+      <tr><td>Ø 122 mm</td><td>1,580 kN</td><td>2,257 kN</td><td>299 kg</td><td>27.5 m</td><td>LR · DNV · ABS</td></tr>
+      <tr><td>Ø 142 mm</td><td>2,099 kN</td><td>2,999 kN</td><td>405 kg</td><td>27.5 m</td><td>LR · DNV · ABS</td></tr>
+      <tr><td>Ø 162 mm</td><td>2,664 kN</td><td>3,805 kN</td><td>527 kg</td><td>27.5 m</td><td>LR · DNV · ABS</td></tr>
+    </tbody>
+  </table>
+
+  <div class="foot">
+    <span>Carbon Chains Ltd. · North Shields, UK · +44 191 555 0140 · carbonchains.com</span>
+    <span class="stamp"><span class="swatch"></span>Page 01 / 02</span>
+  </div>
+</div>
+</body></html>

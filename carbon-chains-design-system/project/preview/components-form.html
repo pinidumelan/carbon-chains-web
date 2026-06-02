@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css">
+<style>
+  .field { display:flex; flex-direction:column; gap:6px; }
+  .field label { font-family:var(--font-sans); font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#3A4148;}
+  .field input, .field select { font-family:var(--font-mono); font-size:14px; padding:10px 12px; background:#FBF9F4; border:1px solid #0F1115; border-radius:0; color:#0F1115; outline:none; }
+  .field input:focus { outline:2px solid #E07A1F; outline-offset:2px;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="eyebrow" style="margin-bottom:14px;">Form inputs · monospaced values · 2px amber focus</div>
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+    <div class="field">
+      <label>Chain diameter (mm)</label>
+      <input value="Ø 76" />
+    </div>
+    <div class="field">
+      <label>Grade</label>
+      <select>
+        <option>R3 — 690 N/mm²</option>
+        <option>R3S</option>
+        <option selected>R4 — 860 N/mm²</option>
+        <option>R4S</option>
+        <option>R5</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Length (m)</label>
+      <input value="412.50" style="outline:2px solid #E07A1F; outline-offset:2px;" />
+    </div>
+    <div class="field">
+      <label>Cert. authority</label>
+      <input value="DNV" />
+    </div>
+  </div>
+</div>
+</body></html>

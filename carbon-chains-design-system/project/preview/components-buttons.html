@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css">
+<style>
+  .btn { font-family: var(--font-sans); font-weight:700; text-transform:uppercase; letter-spacing:0.1em; font-size:12px; padding:14px 22px; border:0; cursor:pointer; display:inline-flex; align-items:center; gap:10px; border-radius:0; }
+  .btn--primary { background:#E07A1F; color:#0F1115; box-shadow: 0 2px 0 0 #0F1115; }
+  .btn--primary:hover { background:#C26B3C; }
+  .btn--ink { background:#0F1115; color:#F4F1EA; }
+  .btn--ink:hover { background:#22262E; }
+  .btn--ghost { background:transparent; color:#0F1115; border:2px solid #0F1115; }
+  .btn--ghost:hover { background:#0F1115; color:#F4F1EA; }
+  .btn--ghost-on-dark { background:transparent; color:#F4F1EA; border:2px solid #F4F1EA; }
+  .arrow { width:8px; height:8px; border-top:2px solid currentColor; border-right:2px solid currentColor; transform: rotate(45deg); display:inline-block; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="eyebrow" style="margin-bottom:14px;">Buttons — sharp, stamped, no radius over 0</div>
+  <div class="row" style="gap:12px; flex-wrap:wrap;">
+    <button class="btn btn--primary">Request a quote <span class="arrow"></span></button>
+    <button class="btn btn--ink">Download spec</button>
+    <button class="btn btn--ghost">Find a dealer</button>
+  </div>
+  <div style="margin-top:14px; background:#0F1115; padding:14px;">
+    <div class="row" style="gap:12px;">
+      <button class="btn btn--primary">Request a quote <span class="arrow"></span></button>
+      <button class="btn btn--ghost-on-dark">Find a dealer</button>
+    </div>
+  </div>
+</div>
+</body></html>

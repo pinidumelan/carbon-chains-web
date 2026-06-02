@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Stationery</title>
+<link rel="stylesheet" href="../colors_and_type.css"><link rel="stylesheet" href="_base.css">
+<style>
+  body { margin: 0; background: #5C6670; padding: 24px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1100px; margin: 0 auto; }
+  .lbl { font-family: var(--font-sans); font-size: 10px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color: var(--cc-paper-200); opacity:.7; margin-bottom: 8px; }
+
+  /* === Letterhead A4 (scaled tile) === */
+  .letterhead {
+    background: var(--bg-paper);
+    aspect-ratio: 794 / 1123;
+    padding: 36px 40px;
+    position: relative;
+    display:flex; flex-direction:column;
+    font-family: var(--font-sans);
+  }
+  .letterhead .top { display:flex; justify-content: space-between; align-items: flex-start; padding-bottom: 14px; border-bottom: 2px solid var(--rule-strong); }
+  .letterhead .top img { height: 14px; display:block; }
+  .letterhead .top .reg { font-family: var(--font-mono); font-size: 9px; color: var(--fg-3); text-align: right; text-transform: uppercase; letter-spacing: .1em; line-height: 1.5; }
+  .letterhead .addr { margin-top: 18px; font-family: var(--font-mono); font-size: 10px; color: var(--fg-2); line-height: 1.5; }
+  .letterhead .ref { margin-top: 14px; font-family: var(--font-mono); font-size: 9px; color: var(--fg-3); text-transform: uppercase; letter-spacing: .1em; }
+  .letterhead .body { margin-top: 22px; font-family: var(--font-sans); font-size: 11px; line-height: 1.55; color: var(--fg-1); flex: 1; }
+  .letterhead .body p { margin: 0 0 9px; }
+  .letterhead .body .greeting { font-weight: 600; }
+  .letterhead .sign { margin-top: 12px; }
+  .letterhead .sign .name { font-family: var(--font-display-condensed); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  .letterhead .sign .title { font-family: var(--font-mono); font-size: 9.5px; color: var(--fg-3); text-transform: uppercase; letter-spacing: .1em; }
+  .letterhead .foot { display:flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1.5px solid var(--rule-strong); font-family: var(--font-mono); font-size: 8.5px; color: var(--fg-3); text-transform: uppercase; letter-spacing: .1em; }
+  .letterhead .foot .sw { display:inline-block; width: 6px; height: 6px; background: var(--cc-amber-500); vertical-align: middle; margin-right: 6px; }
+
+  /* === Compliment slip (DL landscape) === */
+  .compslip {
+    background: var(--bg-paper);
+    aspect-ratio: 210/99;
+    padding: 20px 24px;
+    display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; gap: 8px;
+    align-items: start;
+  }
+  .compslip img { height: 12px; }
+  .compslip .stamp { font-family: var(--font-display-condensed); font-weight: 700; font-size: 28px; text-transform: uppercase; letter-spacing: -.005em; color: var(--fg-1); align-self: center; grid-column: 1 / 3; line-height: 1; }
+  .compslip .meta { grid-column: 1 / 3; display:flex; justify-content: space-between; font-family: var(--font-mono); font-size: 9px; color: var(--fg-3); text-transform: uppercase; letter-spacing: .12em; padding-top: 8px; border-top: 1.5px solid var(--rule-strong); }
+  .compslip .meta .right { color: var(--cc-amber-700); }
+
+  /* === Envelope (DL landscape) === */
+  .envelope {
+    background: var(--bg-paper-2);
+    aspect-ratio: 220 / 110;
+    padding: 18px 22px;
+    position: relative;
+    display: grid; grid-template-rows: auto 1fr auto;
+  }
+  .envelope img { height: 12px; }
+  .envelope .return { font-family: var(--font-mono); font-size: 9px; color: var(--fg-3); text-transform: uppercase; letter-spacing: .1em; line-height: 1.6; margin-top: 6px; }
+  .envelope .window {
+    position: absolute; right: 22px; bottom: 22px;
+    width: 44%; height: 38%;
+    background: rgba(15,17,21,.04);
+    border: 1px dashed var(--rule-strong);
+  }
+  .envelope .window .who {
+    position: absolute; left: 8px; top: 8px;
+    font-family: var(--font-mono); font-size: 8.5px; color: var(--fg-2); line-height: 1.5; text-transform: uppercase; letter-spacing: .06em;
+  }
+
+  /* === Business card (85×55) === */
+  .card-front, .card-back {
+    aspect-ratio: 85/55;
+    padding: 14px 16px;
+    position: relative;
+  }
+  .card-front { background: var(--bg-paper); display:grid; grid-template-rows: 1fr auto; }
+  .card-front .name { font-family: var(--font-display); font-weight: 900; font-size: 18px; text-transform: uppercase; letter-spacing: -.01em; line-height: 1; color: var(--fg-1); align-self: end; }
+  .card-front .role { font-family: var(--font-mono); font-size: 9px; color: var(--fg-3); text-transform: uppercase; letter-spacing: .12em; margin-top: 4px; }
+  .card-front .contact { font-family: var(--font-mono); font-size: 9px; line-height: 1.6; color: var(--fg-2); text-transform: uppercase; letter-spacing: .06em; padding-top: 8px; border-top: 1.5px solid var(--rule-strong); }
+  .card-front .accent { position: absolute; right: 0; top: 0; bottom: 0; width: 8px; background: var(--cc-amber-500); }
+  .card-back { background: var(--cc-ink-900); display:flex; align-items: center; justify-content: center; }
+  .card-back img { height: 14px; filter: invert(0); }
+</style></head><body>
+
+<div class="grid">
+  <div>
+    <div class="lbl">Letterhead · A4</div>
+    <div class="letterhead">
+      <div class="top">
+        <img src="../assets/logo-carbon-chains.svg" alt=""/>
+        <div class="reg">Carbon Chains Ltd.<br/>Co. No. 04812930<br/>VAT GB 812 9930 04</div>
+      </div>
+      <div class="addr">Howdon Yard · Western Quay<br/>North Shields NE29 6DR · UK<br/>+44 191 555 0140 · sales@carbonchains.com</div>
+      <div class="ref">Ref · CC-Q-2026-04812 · 12 March 2026</div>
+      <div class="body">
+        <p>Capt. R. Halvorsen<br/>M/V Northern Reach<br/>Tromsø, Norway</p>
+        <p class="greeting">Captain Halvorsen,</p>
+        <p>Further to your enquiry of 8 March, please find enclosed our quotation for 27.5 m of Grade R4 stud-link chain at Ø 107 mm, complete with Lloyd's Register certification and proof-load reports.</p>
+        <p>Delivery ex-works Tyne, lead time 14 working days. Should you require alternative diameters or class society approvals, our technical team is available on the number above.</p>
+        <p>Yours sincerely,</p>
+        <div class="sign">
+          <div class="name">J. Marsden</div>
+          <div class="title">Head of mooring · Carbon Chains</div>
+        </div>
+      </div>
+      <div class="foot">
+        <span><span class="sw"></span>Carbon Chains · Forged in the Tyne since 1948</span>
+        <span>Page 01 / 01</span>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="lbl">With compliments · DL</div>
+    <div class="compslip">
+      <img src="../assets/logo-carbon-chains.svg" alt=""/>
+      <div class="stamp">With compliments.</div>
+      <div class="meta"><span>+44 191 555 0140 · carbonchains.com</span><span class="right">Forged in the Tyne</span></div>
+    </div>
+
+    <div class="lbl" style="margin-top: 18px">Envelope · DL window</div>
+    <div class="envelope">
+      <img src="../assets/logo-carbon-chains.svg" alt=""/>
+      <div class="return">Howdon Yard · Western Quay<br/>North Shields NE29 6DR · UK</div>
+      <div class="window"><div class="who">Recipient<br/>address<br/>through window</div></div>
+    </div>
+
+    <div class="lbl" style="margin-top: 18px">Business card · 85 × 55 mm</div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px">
+      <div class="card-front">
+        <div></div>
+        <div>
+          <div class="name">J. Marsden</div>
+          <div class="role">Head of mooring</div>
+          <div class="contact" style="margin-top: 8px">j.marsden@carbonchains.com<br/>+44 191 555 0144</div>
+        </div>
+        <div class="accent"></div>
+      </div>
+      <div class="card-back">
+        <img src="../assets/logo-carbon-chains-reverse.svg" alt=""/>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body></html>

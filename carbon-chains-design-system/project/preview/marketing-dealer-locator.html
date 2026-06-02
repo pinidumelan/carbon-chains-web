@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Dealer locator</title>
+<link rel="stylesheet" href="../colors_and_type.css"><link rel="stylesheet" href="_base.css">
+<style>
+  body { margin:0; padding: 20px; background: var(--bg-paper); }
+  .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0; border: 2px solid var(--rule-strong); }
+  /* Mono basemap — paper land, ink sea */
+  .map {
+    position: relative;
+    aspect-ratio: 16/10;
+    background: #0F1115;
+    background-image:
+      radial-gradient(ellipse 22% 26% at 18% 38%, #F4F1EA 60%, transparent 62%),
+      radial-gradient(ellipse 28% 18% at 50% 30%, #F4F1EA 60%, transparent 62%),
+      radial-gradient(ellipse 14% 28% at 78% 44%, #F4F1EA 60%, transparent 62%),
+      radial-gradient(ellipse 10% 12% at 30% 70%, #F4F1EA 60%, transparent 62%),
+      radial-gradient(ellipse 16% 10% at 86% 78%, #F4F1EA 60%, transparent 62%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 36px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 36px);
+  }
+  .marker {
+    position: absolute; transform: translate(-50%,-50%);
+    width: 12px; height: 12px; background: var(--cc-amber-500);
+    border: 1px solid var(--cc-ink-900);
+  }
+  .pname {
+    position:absolute; transform: translate(-50%, 8px);
+    font-family: var(--font-mono); font-size: 11px; font-variant-numeric: tabular-nums;
+    text-transform: uppercase; letter-spacing: -0.01em;
+    color: #F4F1EA; background: rgba(15,17,21,.7); padding: 1px 5px;
+  }
+  .list { background: var(--bg-paper-2); padding: 18px 20px; }
+  .list h4 { font-family: var(--font-display); font-size: 18px; font-weight:900; text-transform:uppercase; letter-spacing:-.015em; margin:0 0 8px; }
+  .list .sub { font-family: var(--font-mono); font-size:11px; color: var(--fg-3); text-transform:uppercase; letter-spacing:.1em; margin-bottom:14px; }
+  .row { display:grid; grid-template-columns: 1fr auto; padding: 8px 0; border-bottom: 1px solid var(--rule-hair); font-family: var(--font-mono); font-size: 12px; }
+  .row .city { color: var(--fg-1); text-transform:uppercase; letter-spacing: -.01em; }
+  .row .km { color: var(--fg-3); }
+</style></head><body>
+<div class="wrap">
+  <div class="map">
+    <div class="marker" style="left:18%; top:38%"></div><div class="pname" style="left:18%; top:38%">Tyne</div>
+    <div class="marker" style="left:50%; top:30%"></div><div class="pname" style="left:50%; top:30%">Rotterdam</div>
+    <div class="marker" style="left:78%; top:44%"></div><div class="pname" style="left:78%; top:44%">Singapore</div>
+    <div class="marker" style="left:30%; top:70%"></div><div class="pname" style="left:30%; top:70%">Algeciras</div>
+    <div class="marker" style="left:86%; top:78%"></div><div class="pname" style="left:86%; top:78%">Fremantle</div>
+    <div class="marker" style="left:14%; top:60%"></div><div class="pname" style="left:14%; top:60%">Houston</div>
+  </div>
+  <div class="list">
+    <h4>Service points</h4>
+    <div class="sub">28 ports · 7 regions</div>
+    <div class="row"><span class="city">Tyne · UK</span><span class="km">HQ</span></div>
+    <div class="row"><span class="city">Rotterdam · NL</span><span class="km">410 km</span></div>
+    <div class="row"><span class="city">Singapore · SG</span><span class="km">10,860 km</span></div>
+    <div class="row"><span class="city">Algeciras · ES</span><span class="km">2,180 km</span></div>
+    <div class="row"><span class="city">Fremantle · AU</span><span class="km">14,720 km</span></div>
+    <div class="row"><span class="city">Houston · US</span><span class="km">7,640 km</span></div>
+  </div>
+</div>
+</body></html>

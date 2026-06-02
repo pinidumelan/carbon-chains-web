@@ -1,0 +1,296 @@
+/* =========================================================================
+   CARBON CHAINS — Colors & Type Foundations
+   Industrial · Heavy · Built to last
+   ========================================================================= */
+
+/* -------- WEB FONTS ----------------------------------------------------- */
+/* Display: Archivo Black — local licensed file. */
+@font-face {
+  font-family: 'Archivo Black';
+  src: url('fonts/ArchivoBlack-Regular.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Body/UI (Archivo) + display-condensed (Archivo Narrow) + mono — still Google Fonts.
+   Replace with licensed Aktiv Grotesk / Söhne / Neue Haas / Druk when files are provided. */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;700;800;900&family=Archivo+Narrow:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ---------- PALETTE — raw tokens ------------------------------------- */
+
+  /* Chain — primary blacks */
+  --cc-ink-1000: #0A0A0A;   /* deepest, near-black                          */
+  --cc-ink-900:  #0F1115;   /* primary brand black — the chain itself      */
+  --cc-ink-800:  #181A20;
+  --cc-ink-700:  #22262E;
+
+  /* Steel — galvanised metal greys */
+  --cc-steel-900: #2A3036;
+  --cc-steel-700: #3A4148;
+  --cc-steel-500: #5C6670;
+  --cc-steel-300: #8A939C;
+  --cc-steel-200: #B3B9C0;
+  --cc-steel-100: #D6DADE;
+  --cc-steel-50:  #E8EAED;
+
+  /* Paper — bone / chart paper */
+  --cc-paper-100: #FBF9F4;
+  --cc-paper-200: #F4F1EA;   /* primary paper / surface                    */
+  --cc-paper-300: #ECE7DC;
+  --cc-paper-400: #DDD6C5;
+
+  /* Hi-vis Amber — primary accent, European maritime hi-vis (RAL 2009/2010) */
+  --cc-amber-900: #6E2E08;
+  --cc-amber-700: #B14A0A;
+  --cc-amber-500: #DA5B0B;   /* primary accent                              */
+  --cc-amber-300: #ED8845;
+  --cc-amber-100: #FBE0CB;
+
+  /* Navy — secondary nautical accent */
+  --cc-navy-900: #04162A;
+  --cc-navy-700: #0A2240;    /* secondary accent                           */
+  --cc-navy-500: #1A3A62;
+
+  /* Lime — tertiary digital-only accent (email signature continuity) */
+  --cc-lime-700: #7CAC1A;
+  /* DIGITAL ONLY — never on print, never on photography, never on hulls.
+     Permitted: email signatures, terminal/log UI. */
+  --cc-lime-500: #A6E22E;
+  --cc-lime-300: #C6F06B;
+
+  /* Functional */
+  --cc-rust-500: #B5371F;    /* destructive / fault                        */
+  --cc-warn-500: #E0A024;    /* caution / inspection due                   */
+  --cc-ok-500:   #3D8A4F;    /* certified / passed                         */
+
+  /* ---------- SEMANTIC TOKENS ----------------------------------------- */
+
+  /* Foreground */
+  --fg-1: var(--cc-ink-900);          /* primary text / headlines          */
+  --fg-2: var(--cc-steel-700);        /* secondary text / body             */
+  --fg-3: var(--cc-steel-500);        /* tertiary text / captions          */
+  --fg-4: var(--cc-steel-300);        /* disabled / hairline labels        */
+  --fg-on-dark:   var(--cc-paper-200);
+  --fg-on-accent: var(--cc-ink-900);
+
+  /* Background / surface */
+  --bg-paper:  var(--cc-paper-200);   /* primary canvas — bone white       */
+  --bg-paper-2: var(--cc-paper-100);  /* elevated paper                    */
+  --bg-paper-3: var(--cc-paper-300);  /* recessed paper / table stripe     */
+  --bg-ink:    var(--cc-ink-900);     /* dark surfaces / hero blocks       */
+  --bg-steel:  var(--cc-steel-700);   /* secondary dark surface            */
+
+  /* Border / rule */
+  --rule-hair:    var(--cc-steel-200); /* 1px hairlines on paper           */
+  --rule-strong:  var(--cc-ink-900);   /* 2-4px architectural rules        */
+  --rule-on-dark: var(--cc-steel-700);
+
+  /* Accent semantic */
+  --accent:        var(--cc-amber-500);
+  --accent-press:  var(--cc-amber-700);
+  --accent-on:     var(--cc-ink-900);
+  --accent-2:      var(--cc-navy-700);
+  --accent-digital: var(--cc-lime-500);
+
+  /* Status */
+  --status-ok:    var(--cc-ok-500);
+  --status-warn:  var(--cc-warn-500);
+  --status-fail:  var(--cc-rust-500);
+
+  /* ---------- TYPE FAMILIES ------------------------------------------- */
+  --font-display:  'Anton', 'Archivo Black', system-ui, sans-serif;
+  --font-display-condensed: 'Archivo Narrow', 'Archivo', system-ui, sans-serif;
+  --font-sans:     'Archivo', system-ui, -apple-system, Segoe UI, sans-serif;
+  --font-mono:     'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ---------- TYPE SCALE (px → rem at 16) ----------------------------- */
+  --t-xs:   0.6875rem; /* 11px — micro caps / spec labels                   */
+  --t-sm:   0.8125rem; /* 13px — small UI / table cell                      */
+  --t-base: 0.9375rem; /* 15px — body                                       */
+  --t-md:   1.0625rem; /* 17px — large body                                 */
+  --t-lg:   1.25rem;   /* 20px — lede / subhead                             */
+  --t-xl:   1.625rem;  /* 26px — h4                                         */
+  --t-2xl:  2.125rem;  /* 34px — h3                                         */
+  --t-3xl:  3rem;      /* 48px — h2                                         */
+  --t-4xl:  4.5rem;    /* 72px — h1 hero                                    */
+  --t-5xl:  6.5rem;    /* 104px — display blowout                           */
+
+  /* ---------- SPACING (4px base) -------------------------------------- */
+  --s-0:  0;
+  --s-1:  4px;
+  --s-2:  8px;
+  --s-3:  12px;
+  --s-4:  16px;
+  --s-5:  20px;
+  --s-6:  24px;
+  --s-8:  32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-20: 80px;
+  --s-24: 96px;
+
+  /* ---------- RADII (deliberately tight) ------------------------------ */
+  --r-0: 0;        /* default for buttons, cards, inputs                    */
+  --r-1: 2px;
+  --r-2: 4px;      /* max allowable for any UI corner                       */
+
+  /* ---------- BORDERS ------------------------------------------------- */
+  --b-hair:   1px solid var(--rule-hair);
+  --b-strong: 2px solid var(--rule-strong);
+  --b-heavy:  4px solid var(--rule-strong);
+
+  /* ---------- SHADOWS (sparing — industrial, not soft) ---------------- */
+  --shadow-flat: none;
+  --shadow-press: inset 0 2px 0 0 rgba(0,0,0,0.18);
+  --shadow-card: 0 1px 0 0 rgba(15,17,21,0.08), 0 0 0 1px rgba(15,17,21,0.06);
+  --shadow-lift: 0 2px 0 0 var(--cc-ink-900);   /* hard offset, no blur     */
+
+  /* ---------- MOTION -------------------------------------------------- */
+  --ease-mech: cubic-bezier(.2,.0,.0,1);    /* mechanical, no bounce        */
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 280ms;
+}
+
+/* =========================================================================
+   SEMANTIC ELEMENTS — drop-in defaults
+   ========================================================================= */
+
+html, body {
+  background: var(--bg-paper);
+  color: var(--fg-1);
+  font-family: var(--font-sans);
+  font-size: var(--t-base);
+  font-feature-settings: "tnum" 1, "lnum" 1; /* tabular figures everywhere */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-size: var(--t-4xl);     /* 72px */
+  font-weight: 900;
+  line-height: 0.95;           /* avoids descender clipping on "ships." */
+  letter-spacing: -0.025em;    /* tighter at 72px */
+  text-transform: uppercase;
+  margin: 0;
+}
+.h1-hero {                     /* 104px display blowout */
+  font-family: var(--font-display);
+  font-size: var(--t-5xl);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+h2, .h2 {
+  font-family: var(--font-display);
+  font-size: var(--t-3xl);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+h3, .h3 {
+  font-family: var(--font-display-condensed);
+  font-size: var(--t-2xl);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+h4, .h4 {
+  font-family: var(--font-sans);
+  font-size: var(--t-xl);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  margin: 0;
+}
+
+h5, .h5, .eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--t-xs);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+  margin: 0;
+}
+
+p, .body {
+  font-size: var(--t-base);
+  line-height: 1.5;
+  color: var(--fg-2);
+  text-wrap: pretty;
+  margin: 0;
+}
+
+.lede {
+  font-size: var(--t-md);
+  line-height: 1.45;
+  color: var(--fg-1);
+}
+
+small, .caption {
+  font-size: var(--t-sm);
+  line-height: 1.35;
+  color: var(--fg-3);
+}
+
+.spec-label {
+  font-family: var(--font-sans);
+  font-size: var(--t-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.spec-value, .num {
+  font-family: var(--font-mono);
+  font-size: var(--t-base);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-1);
+}
+
+.grade-stamp {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+code, kbd, pre {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+a {
+  color: var(--fg-1);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--cc-steel-300);
+  transition: text-decoration-color var(--dur-fast) var(--ease-mech);
+}
+a:hover { text-decoration-color: var(--cc-amber-500); }
+
+hr {
+  border: 0;
+  border-top: var(--b-strong);
+  margin: var(--s-8) 0;
+}
+
+::selection { background: var(--cc-amber-500); color: var(--cc-ink-900); }

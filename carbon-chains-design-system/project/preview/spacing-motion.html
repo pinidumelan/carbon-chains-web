@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"></head>
+<body>
+<div class="card">
+  <div class="eyebrow" style="margin-bottom:14px;">Motion · mechanical · 120/180/280ms · no bounce</div>
+  <div style="background:#0F1115; padding:16px; color:#F4F1EA;">
+    <div class="row" style="gap:24px;">
+      <div style="flex:1;">
+        <div class="mono" style="font-size:11px; color:#8A939C;">--ease-mech</div>
+        <div class="mono" style="font-size:13px; margin-top:2px;">cubic-bezier(.2,.0,.0,1)</div>
+      </div>
+      <div style="flex:1;">
+        <div class="mono" style="font-size:11px; color:#8A939C;">durations</div>
+        <div class="mono" style="font-size:13px; margin-top:2px;">120 · 180 · 280 ms</div>
+      </div>
+    </div>
+    <!-- track -->
+    <div style="margin-top:14px; height:8px; background:#22262E; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:0; bottom:0; width:30%; background:#E07A1F; animation: slide 1800ms cubic-bezier(.2,0,0,1) infinite;"></div>
+    </div>
+    <style>
+      @keyframes slide {
+        0% { transform: translateX(-110%); }
+        50% { transform: translateX(330%); }
+        100% { transform: translateX(330%); }
+      }
+    </style>
+    <div class="mono" style="font-size:11px; color:#8A939C; margin-top:8px;">Rules draw in. Type wipes up. No springs. No parallax.</div>
+  </div>
+</div>
+</body></html>

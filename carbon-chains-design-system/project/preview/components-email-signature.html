@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Carbon Chains — Email Signature Builder</title>
+<style>
+  :root {
+    --bg-page:        #f4f5f7;
+    --bg-card:        #ffffff;
+    --ink:            #0F1115;
+    --ink-soft:       #4B5563;
+    --ink-muted:      #6B7280;
+    --line:           #e5e7eb;
+    --field-bg:       #fafbfc;
+    --accent:         #A6E22E; /* electric lime */
+    --accent-strong:  #8BC91E;
+    --accent-shadow:  rgba(166, 226, 46, 0.22);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg-page);
+    color: var(--ink);
+    padding: 28px 16px 80px 16px;
+    min-height: 100vh;
+  }
+  .page-header {
+    max-width: 1100px;
+    margin: 0 auto 22px auto;
+  }
+  .page-header h1 {
+    margin: 0 0 4px 0;
+    font-size: 22px;
+    letter-spacing: -0.4px;
+  }
+  .page-header h1 span { color: var(--accent-strong); }
+  .page-header p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 880px) {
+    .container { grid-template-columns: 1fr; }
+    .editor { position: static !important; }
+  }
+
+  /* ============== Editor ============== */
+  .editor {
+    background: var(--bg-card);
+    padding: 22px 22px 18px 22px;
+    border-radius: 14px;
+    box-shadow: 0 2px 16px rgba(15, 17, 21, 0.07);
+    position: sticky;
+    top: 24px;
+  }
+  .editor h2 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    letter-spacing: -0.2px;
+  }
+  .editor .lede {
+    margin: 0 0 18px 0;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    margin-bottom: 5px;
+  }
+  .field input {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--field-bg);
+    font-family: inherit;
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  }
+  .field input:focus {
+    outline: none;
+    border-color: var(--accent-strong);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px var(--accent-shadow);
+  }
+
+  /* Brand pill toggle */
+  .switch-group { margin-bottom: 16px; }
+  .pill-toggle {
+    display: flex;
+    background: #eef0f3;
+    border-radius: 999px;
+    padding: 4px;
+    margin-top: 6px;
+  }
+  .pill-toggle button {
+    flex: 1;
+    padding: 8px 10px;
+    border: 0;
+    background: transparent;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.18s, color 0.18s, transform 0.05s;
+    letter-spacing: 0.2px;
+  }
+  .pill-toggle button.active {
+    background: var(--ink);
+    color: var(--accent);
+  }
+  .pill-toggle button:not(.active):hover { color: var(--ink); }
+
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .copy-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border: 0;
+    background: var(--ink);
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    transition: background 0.15s, transform 0.05s;
+    font-family: inherit;
+  }
+  .copy-btn:hover { background: #1c2028; }
+  .copy-btn:active { transform: translateY(1px); }
+  .copy-status {
+    font-size: 12px;
+    color: var(--accent-strong);
+    margin-top: 7px;
+    min-height: 16px;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  /* ============== Preview ============== */
+  .preview-panel {
+    background: var(--bg-card);
+    padding: 26px 26px 24px 26px;
+    border-radius: 14px;
+    box-shadow: 0 2px 16px rgba(15,17,21,0.07);
+  }
+  .preview-panel h2 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    letter-spacing: -0.2px;
+  }
+  .preview-panel .lede {
+    margin: 0 0 18px 0;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+  .preview-panel .lede code {
+    background: #f1f3f5;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+  .signature-frame {
+    background: #ffffff;
+    padding: 8px;
+    border: 1px dashed var(--line);
+    border-radius: 9px;
+  }
+
+  /* Brand visibility — controlled by data-brand on #signature */
+  #signature[data-brand="carbon"] .brand-cc { display: none; }
+  #signature[data-brand="cc"]     .brand-co { display: none; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Carbon <span>Chains</span> · Signature Builder</h1>
+  <p>Type your details below, switch between the Carbon Co. and Carbon Chains marks, then copy.</p>
+</div>
+
+<div class="container">
+
+  <!-- ============= EDITOR ============= -->
+  <div class="editor">
+    <h2>Your details</h2>
+    <p class="lede">Everything updates in real time.</p>
+
+    <div class="switch-group field">
+      <label>Brand</label>
+      <div class="pill-toggle" id="brand-toggle" role="tablist">
+        <button data-brand="carbon" type="button">Carbon Co.</button>
+        <button data-brand="cc" type="button" class="active">Carbon Chains</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="f-name">Name</label>
+      <input id="f-name" type="text" value="Stephen Chelli" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label for="f-role">Role</label>
+      <input id="f-role" type="text" value="Founder" autocomplete="off" />
+    </div>
+
+    <div class="row-2">
+      <div class="field">
+        <label for="f-phone-label">Phone label</label>
+        <input id="f-phone-label" type="text" value="WhatsApp" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="f-phone">Phone</label>
+        <input id="f-phone" type="text" value="+1 555 000 1234" autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="f-email">Email</label>
+      <input id="f-email" type="text" value="stephen@carbonchains.com" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label for="f-web">Web</label>
+      <input id="f-web" type="text" value="www.carbonchains.com" autocomplete="off" />
+    </div>
+
+    <div class="row-2">
+      <div class="field">
+        <label for="f-social-label">Social label</label>
+        <input id="f-social-label" type="text" value="LinkedIn" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="f-social">Social handle</label>
+        <input id="f-social" type="text" value="linkedin.com/in/stephenchelli" autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="f-tagline">Tagline</label>
+      <input id="f-tagline" type="text" value="Linking Carbon To Impact" autocomplete="off" />
+    </div>
+
+    <button class="copy-btn" id="copy-btn" type="button">Copy Signature</button>
+    <div class="copy-status" id="copy-status"></div>
+  </div>
+
+  <!-- ============= PREVIEW ============= -->
+  <div class="preview-panel">
+    <h2>Preview</h2>
+    <p class="lede">Click <strong>Copy Signature</strong>, then paste into your email client's signature settings (Gmail → Settings → Signature; Outlook → File → Options → Mail → Signatures).</p>
+
+    <div class="signature-frame">
+      <!-- ============================================================ -->
+      <!-- SIGNATURE START — everything inside #signature gets copied. -->
+      <!-- ============================================================ -->
+      <div id="signature" data-brand="cc">
+        <table cellpadding="0" cellspacing="0" border="0" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; max-width: 580px; width: 100%; border-collapse: collapse; background-color: #0F1115;">
+          <tr>
+            <td style="padding: 24px 26px 4px 26px;">
+              <!-- Logo: Carbon Co. -->
+              <div class="brand-co" style="line-height: 0;">
+                <svg viewBox="0 0 1295 158" xmlns="http://www.w3.org/2000/svg" height="30" width="auto" aria-label="Carbon Co." role="img" style="display: block; max-width: 100%;">
+                  <g transform="matrix(1,0,0,1,-365,-914)" fill="#ffffff" fill-rule="nonzero">
+                    <path d="M757.4,1044.75C757.4,1052 757.39,1059.26 757.4,1066.51C757.4,1067.19 757.43,1067.87 757.47,1068.64C757.54,1069.96 758.69,1071.05 760.01,1071.05L762.66,1071.05C788.49,1071.05 858.67,1071.08 884.51,1071.04C903.14,1071.01 919.18,1060.5 926.11,1042.85C933.1,1025.05 929.69,1008.77 916.71,994.76C914.31,992.17 913.87,990.71 915.99,987.74C925.81,973.93 927.26,958.97 920.06,943.75C912.68,928.16 899.63,919.06 882.62,918.42C856.82,917.45 830.96,918.17 805.13,918.1C802.5,918.1 801.64,919.07 801.7,921.65C801.84,927.32 801.7,933 801.65,938.65C801.61,943.16 802.96,944.28 807.3,944.24C830.3,944.04 853.3,944.14 876.3,944.17C878.62,944.17 880.98,944.23 883.27,944.61C891.77,946.02 898.13,953.48 898.32,962.09C898.56,972.85 890.39,980.95 878.85,981.01C855.02,981.12 831.18,981.14 807.35,980.95C803.07,980.92 801.6,981.92 801.64,986.47C801.73,997.98 801.76,1024.15 801.77,1037.51C801.77,1038.91 802.9,1040.03 804.3,1040.03L825.13,1040.03C826.53,1040.03 827.66,1038.9 827.66,1037.5L827.66,1009.51C827.66,1007.53 828.73,1006.97 830.52,1006.97C849.35,1007.02 868.19,1006.68 887.01,1007.23C896.3,1007.5 903.66,1016.69 903.63,1026.09C903.6,1035.53 896.07,1044.62 886.97,1044.84C868.82,1045.27 850.65,1045.04 832.48,1045.08"/>
+                    <path d="M647.67,1069.28L647.67,917.36C648.8,915.95 650.4,916.41 651.84,916.41C673.17,916.38 694.5,916.28 715.83,916.43C737.7,916.58 757.89,930.46 766.13,950.69C778.1,980.06 760.1,1014.33 729.04,1021.25C725.34,1022.08 721.57,1022.6 717.82,1023.27C720.5,1033.92 731.83,1043.23 743.74,1044.37C748.37,1044.81 753.06,1044.84 757.71,1044.76C761.03,1044.7 762.58,1045.65 762.43,1049.3C762.19,1055.13 762.29,1060.97 762.4,1066.8C762.45,1069.41 761.76,1070.76 758.83,1070.91C740.02,1071.86 722.64,1068.33 708.34,1055.06C700.11,1047.42 694.04,1038.36 691.39,1027.34C690.59,1024.03 689.31,1022.47 685.71,1022.75C681.78,1023.05 677.81,1022.82 673.26,1022.82L673.26,1045.25C673.26,1051.92 673.25,1058.59 673.26,1065.26C673.26,1067.36 673.31,1069.34 670.29,1069.31C662.84,1069.25 655.38,1069.29 647.66,1069.29L647.67,1069.28ZM673.3,942.77L673.3,994.3C673.3,996.27 674.43,996.79 676.21,996.77C690.36,996.64 704.54,997.09 718.65,996.29C731.28,995.58 742.03,984.95 743.52,973.32C745.64,956.69 732.78,942.76 714.7,942.45C702.05,942.23 689.39,942.39 676.73,942.41C675.77,942.41 674.82,942.6 673.29,942.77L673.3,942.77Z"/>
+                    <path d="M1130.9,1068.98L1105.21,1068.98L1105.21,916.48C1115.3,916.48 1125.09,916.45 1134.87,916.51C1136.67,916.52 1137.78,917.97 1138.95,919.16C1162.03,942.72 1185.12,966.28 1208.21,989.83C1209.21,990.85 1210.07,992.16 1212.44,992.37L1212.44,916.42C1220.71,916.42 1228.32,916.41 1235.93,916.42C1237.51,916.42 1238.38,917.29 1238.46,918.89C1238.49,919.56 1238.51,920.22 1238.51,920.89C1238.51,968.9 1238.49,1016.91 1238.56,1064.92C1238.56,1068.06 1237.76,1069.43 1234.36,1069.33C1227.38,1069.12 1220.39,1069.27 1213.77,1069.27C1212.13,1067.95 1212.61,1066.52 1212.61,1065.26C1212.57,1056.42 1212.18,1047.56 1212.73,1038.76C1213.12,1032.49 1210.9,1028.28 1206.5,1024C1182.74,1000.88 1159.26,977.45 1135.68,954.15C1134.52,953.01 1133.58,951.52 1130.9,951.16L1130.9,1068.98Z"/>
+                    <path d="M625,1069.28C616.73,1069.28 608.43,1069.23 600.14,1069.31C597.75,1069.33 597.14,1067.75 596.39,1066.01C585.48,1040.8 574.53,1015.61 563.62,990.41C558.13,977.73 552.68,965.03 547.19,952.36C546.74,951.32 546.36,950.15 544.61,949.39C540.19,959.55 535.77,969.7 531.35,979.86C518.86,1008.56 506.35,1037.25 493.9,1065.96C493.05,1067.92 492.28,1069.39 489.7,1069.35C481.55,1069.22 473.39,1069.3 465.38,1069.3C464.25,1067.64 465.33,1066.49 465.81,1065.39C486.82,1016.99 507.89,968.61 528.89,920.2C530.02,917.59 531.41,916.27 534.45,916.35C541.61,916.55 548.78,916.49 555.94,916.38C558.65,916.34 560.13,917.36 561.22,919.88C582,967.84 602.87,1015.76 623.69,1063.7C624.4,1065.33 625.49,1066.9 625.02,1069.29L625,1069.28Z"/>
+                    <path d="M1070.47,992.3C1070.45,1022.94 1045.27,1047.49 1013.89,1047.45C982.61,1047.41 957.81,1022.77 957.87,991.79C957.94,961.47 983.17,937.06 1014.4,937.11C1045.38,937.16 1070.48,961.87 1070.46,992.3L1070.47,992.3ZM1014.38,1021.48C1031.3,1021.36 1044.64,1008.38 1044.59,992.08C1044.54,975.65 1030.89,962.95 1013.46,963.11C996.91,963.27 983.42,976.57 983.7,992.48C983.98,1008.87 997.45,1021.61 1014.38,1021.49L1014.38,1021.48Z"/>
+                    <path d="M446.42,915.64C446.42,923.2 446.45,930.83 446.41,938.45C446.39,941.56 443.91,940.99 442.05,941.15C423.49,942.75 408.59,950.77 398.5,966.65C383.21,990.7 392.34,1022.44 418.35,1036.31C425.78,1040.27 433.64,1042.91 442.13,1043.13C445.17,1043.21 446.64,1044.06 446.53,1047.48C446.3,1054.46 446.46,1061.45 446.46,1069.37C419.45,1068.69 397.47,1058.71 380.9,1037.69C361.55,1013.14 359.9,980.63 376.08,953.44C391.94,926.78 424.87,913.43 446.44,915.66L446.42,915.64Z"/>
+                    <path d="M1450.38,914.77L1450.38,940.65C1445.68,941.42 1441.04,941.52 1436.53,942.57C1408.11,949.18 1390.39,976.09 1396.61,1003.42C1401.39,1024.42 1422.82,1042.09 1445.15,1043.04C1449.45,1043.22 1450.96,1044.38 1450.71,1048.81C1450.33,1055.41 1450.61,1062.05 1450.61,1069.48C1421.81,1068.44 1398.51,1057.62 1382.6,1034.14C1364.9,1008.02 1364.11,980.26 1380.61,953.26C1396.24,927.68 1420.43,916.28 1450.38,914.77Z"/>
+                    <path d="M1628.5,1054.38C1628.57,1045.39 1634.98,1038.85 1643.75,1038.82C1652.62,1038.79 1659.38,1045.65 1659.4,1054.68C1659.42,1063.88 1652.31,1071.1 1643.46,1070.87C1634.73,1070.65 1628.43,1063.7 1628.5,1054.38Z"/>
+                    <path d="M801.69,933.13L827.48,933.13L827.48,988.87L801.45,988.87L801.69,933.13Z"/>
+                    <path d="M1542,915.33C1584.111,915.33 1618.3,949.519 1618.3,991.63C1618.3,1033.741 1584.111,1067.93 1542,1067.93C1499.889,1067.93 1465.7,1033.741 1465.7,991.63C1465.7,949.519 1499.889,915.33 1542,915.33ZM1542,943.33C1515.343,943.33 1493.7,964.973 1493.7,991.63C1493.7,1018.287 1515.343,1039.93 1542,1039.93C1568.657,1039.93 1590.3,1018.287 1590.3,991.63C1590.3,964.973 1568.657,943.33 1542,943.33Z"/>
+                    <rect x="912.87" y="986.56" width="55.16" height="9"/>
+                    <rect x="1060.55" y="986.56" width="55.16" height="9"/>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Logo: Carbon Chains -->
+              <div class="brand-cc" style="line-height: 0;">
+                <svg viewBox="0 0 1750 158" xmlns="http://www.w3.org/2000/svg" height="26" width="auto" aria-label="Carbon Chains" role="img" style="display: block; max-width: 100%;">
+                  <g transform="matrix(1,0,0,1,-365,-914)" fill="#ffffff" fill-rule="nonzero">
+                    <path d="M446.42,915.64C446.42,923.2 446.45,930.83 446.41,938.45C446.39,941.56 443.91,940.99 442.05,941.15C423.49,942.75 408.59,950.77 398.5,966.65C383.21,990.7 392.34,1022.44 418.35,1036.31C425.78,1040.27 433.64,1042.91 442.13,1043.13C445.17,1043.21 446.64,1044.06 446.53,1047.48C446.3,1054.46 446.46,1061.45 446.46,1069.37C419.45,1068.69 397.47,1058.71 380.9,1037.69C361.55,1013.14 359.9,980.63 376.08,953.44C391.94,926.78 424.87,913.43 446.44,915.66L446.42,915.64Z"/>
+                    <path d="M625,1069.28C616.73,1069.28 608.43,1069.23 600.14,1069.31C597.75,1069.33 597.14,1067.75 596.39,1066.01C585.48,1040.8 574.53,1015.61 563.62,990.41C558.13,977.73 552.68,965.03 547.19,952.36C546.74,951.32 546.36,950.15 544.61,949.39C540.19,959.55 535.77,969.7 531.35,979.86C518.86,1008.56 506.35,1037.25 493.9,1065.96C493.05,1067.92 492.28,1069.39 489.7,1069.35C481.55,1069.22 473.39,1069.3 465.38,1069.3C464.25,1067.64 465.33,1066.49 465.81,1065.39C486.82,1016.99 507.89,968.61 528.89,920.2C530.02,917.59 531.41,916.27 534.45,916.35C541.61,916.55 548.78,916.49 555.94,916.38C558.65,916.34 560.13,917.36 561.22,919.88C582,967.84 602.87,1015.76 623.69,1063.7C624.4,1065.33 625.49,1066.9 625.02,1069.29L625,1069.28Z"/>
+                    <path d="M647.67,1069.28L647.67,917.36C648.8,915.95 650.4,916.41 651.84,916.41C673.17,916.38 694.5,916.28 715.83,916.43C737.7,916.58 757.89,930.46 766.13,950.69C778.1,980.06 760.1,1014.33 729.04,1021.25C725.34,1022.08 721.57,1022.6 717.82,1023.27C720.5,1033.92 731.83,1043.23 743.74,1044.37C748.37,1044.81 753.06,1044.84 757.71,1044.76C761.03,1044.7 762.58,1045.65 762.43,1049.3C762.19,1055.13 762.29,1060.97 762.4,1066.8C762.45,1069.41 761.76,1070.76 758.83,1070.91C740.02,1071.86 722.64,1068.33 708.34,1055.06C700.11,1047.42 694.04,1038.36 691.39,1027.34C690.59,1024.03 689.31,1022.47 685.71,1022.75C681.78,1023.05 677.81,1022.82 673.26,1022.82L673.26,1045.25C673.26,1051.92 673.25,1058.59 673.26,1065.26C673.26,1067.36 673.31,1069.34 670.29,1069.31C662.84,1069.25 655.38,1069.29 647.66,1069.29L647.67,1069.28ZM673.3,942.77L673.3,994.3C673.3,996.27 674.43,996.79 676.21,996.77C690.36,996.64 704.54,997.09 718.65,996.29C731.28,995.58 742.03,984.95 743.52,973.32C745.64,956.69 732.78,942.76 714.7,942.45C702.05,942.23 689.39,942.39 676.73,942.41C675.77,942.41 674.82,942.6 673.29,942.77L673.3,942.77Z"/>
+                    <path d="M757.4,1044.75C757.4,1052 757.39,1059.26 757.4,1066.51C757.4,1067.19 757.43,1067.87 757.47,1068.64C757.54,1069.96 758.69,1071.05 760.01,1071.05L762.66,1071.05C788.49,1071.05 858.67,1071.08 884.51,1071.04C903.14,1071.01 919.18,1060.5 926.11,1042.85C933.1,1025.05 929.69,1008.77 916.71,994.76C914.31,992.17 913.87,990.71 915.99,987.74C925.81,973.93 927.26,958.97 920.06,943.75C912.68,928.16 899.63,919.06 882.62,918.42C856.82,917.45 830.96,918.17 805.13,918.1C802.5,918.1 801.64,919.07 801.7,921.65C801.84,927.32 801.7,933 801.65,938.65C801.61,943.16 802.96,944.28 807.3,944.24C830.3,944.04 853.3,944.14 876.3,944.17C878.62,944.17 880.98,944.23 883.27,944.61C891.77,946.02 898.13,953.48 898.32,962.09C898.56,972.85 890.39,980.95 878.85,981.01C855.02,981.12 831.18,981.14 807.35,980.95C803.07,980.92 801.6,981.92 801.64,986.47C801.73,997.98 801.76,1024.15 801.77,1037.51C801.77,1038.91 802.9,1040.03 804.3,1040.03L825.13,1040.03C826.53,1040.03 827.66,1038.9 827.66,1037.5L827.66,1009.51C827.66,1007.53 828.73,1006.97 830.52,1006.97C849.35,1007.02 868.19,1006.68 887.01,1007.23C896.3,1007.5 903.66,1016.69 903.63,1026.09C903.6,1035.53 896.07,1044.62 886.97,1044.84C868.82,1045.27 850.65,1045.04 832.48,1045.08"/>
+                    <path d="M801.69,933.13L827.48,933.13L827.48,988.87L801.45,988.87L801.69,933.13Z"/>
+                    <path d="M1070.47,992.3C1070.45,1022.94 1045.27,1047.49 1013.89,1047.45C982.61,1047.41 957.81,1022.77 957.87,991.79C957.94,961.47 983.17,937.06 1014.4,937.11C1045.38,937.16 1070.48,961.87 1070.46,992.3L1070.47,992.3ZM1014.38,1021.48C1031.3,1021.36 1044.64,1008.38 1044.59,992.08C1044.54,975.65 1030.89,962.95 1013.46,963.11C996.91,963.27 983.42,976.57 983.7,992.48C983.98,1008.87 997.45,1021.61 1014.38,1021.49L1014.38,1021.48Z"/>
+                    <path d="M1130.9,1068.98L1105.21,1068.98L1105.21,916.48C1115.3,916.48 1125.09,916.45 1134.87,916.51C1136.67,916.52 1137.78,917.97 1138.95,919.16C1162.03,942.72 1185.12,966.28 1208.21,989.83C1209.21,990.85 1210.07,992.16 1212.44,992.37L1212.44,916.42C1220.71,916.42 1228.32,916.41 1235.93,916.42C1237.51,916.42 1238.38,917.29 1238.46,918.89C1238.49,919.56 1238.51,920.22 1238.51,920.89C1238.51,968.9 1238.49,1016.91 1238.56,1064.92C1238.56,1068.06 1237.76,1069.43 1234.36,1069.33C1227.38,1069.12 1220.39,1069.27 1213.77,1069.27C1212.13,1067.95 1212.61,1066.52 1212.61,1065.26C1212.57,1056.42 1212.18,1047.56 1212.73,1038.76C1213.12,1032.49 1210.9,1028.28 1206.5,1024C1182.74,1000.88 1159.26,977.45 1135.68,954.15C1134.52,953.01 1133.58,951.52 1130.9,951.16L1130.9,1068.98Z"/>
+                    <rect x="912.87" y="986.56" width="55.16" height="9"/>
+                    <rect x="1060.55" y="986.56" width="55.16" height="9"/>
+                    <g transform="translate(1000,0)">
+                      <path d="M446.42,915.64C446.42,923.2 446.45,930.83 446.41,938.45C446.39,941.56 443.91,940.99 442.05,941.15C423.49,942.75 408.59,950.77 398.5,966.65C383.21,990.7 392.34,1022.44 418.35,1036.31C425.78,1040.27 433.64,1042.91 442.13,1043.13C445.17,1043.21 446.64,1044.06 446.53,1047.48C446.3,1054.46 446.46,1061.45 446.46,1069.37C419.45,1068.69 397.47,1058.71 380.9,1037.69C361.55,1013.14 359.9,980.63 376.08,953.44C391.94,926.78 424.87,913.43 446.44,915.66L446.42,915.64Z"/>
+                    </g>
+                    <path d="M1465,916L1491,916L1491,983L1539,983L1539,916L1565,916L1565,1069L1539,1069L1539,1003L1491,1003L1491,1069L1465,1069Z"/>
+                    <g transform="translate(1122,0)">
+                      <path d="M625,1069.28C616.73,1069.28 608.43,1069.23 600.14,1069.31C597.75,1069.33 597.14,1067.75 596.39,1066.01C585.48,1040.8 574.53,1015.61 563.62,990.41C558.13,977.73 552.68,965.03 547.19,952.36C546.74,951.32 546.36,950.15 544.61,949.39C540.19,959.55 535.77,969.7 531.35,979.86C518.86,1008.56 506.35,1037.25 493.9,1065.96C493.05,1067.92 492.28,1069.39 489.7,1069.35C481.55,1069.22 473.39,1069.3 465.38,1069.3C464.25,1067.64 465.33,1066.49 465.81,1065.39C486.82,1016.99 507.89,968.61 528.89,920.2C530.02,917.59 531.41,916.27 534.45,916.35C541.61,916.55 548.78,916.49 555.94,916.38C558.65,916.34 560.13,917.36 561.22,919.88C582,967.84 602.87,1015.76 623.69,1063.7C624.4,1065.33 625.49,1066.9 625.02,1069.29L625,1069.28Z"/>
+                    </g>
+                    <path d="M1782,916L1812,916L1812,1069L1782,1069Z"/>
+                    <g transform="translate(737,0)">
+                      <path d="M1130.9,1068.98L1105.21,1068.98L1105.21,916.48C1115.3,916.48 1125.09,916.45 1134.87,916.51C1136.67,916.52 1137.78,917.97 1138.95,919.16C1162.03,942.72 1185.12,966.28 1208.21,989.83C1209.21,990.85 1210.07,992.16 1212.44,992.37L1212.44,916.42C1220.71,916.42 1228.32,916.41 1235.93,916.42C1237.51,916.42 1238.38,917.29 1238.46,918.89C1238.49,919.56 1238.51,920.22 1238.51,920.89C1238.51,968.9 1238.49,1016.91 1238.56,1064.92C1238.56,1068.06 1237.76,1069.43 1234.36,1069.33C1227.38,1069.12 1220.39,1069.27 1213.77,1069.27C1212.13,1067.95 1212.61,1066.52 1212.61,1065.26C1212.57,1056.42 1212.18,1047.56 1212.73,1038.76C1213.12,1032.49 1210.9,1028.28 1206.5,1024C1182.74,1000.88 1159.26,977.45 1135.68,954.15C1134.52,953.01 1133.58,951.52 1130.9,951.16L1130.9,1068.98Z"/>
+                    </g>
+                    <rect x="2005" y="916" width="100" height="26"/>
+                    <rect x="2005" y="942" width="26" height="37"/>
+                    <rect x="2005" y="979" width="100" height="26"/>
+                    <rect x="2079" y="1005" width="26" height="38"/>
+                    <rect x="2005" y="1043" width="100" height="26"/>
+                  </g>
+                </svg>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Name + role -->
+          <tr>
+            <td style="padding: 18px 26px 0 26px;">
+              <div style="font-size: 22px; font-weight: 700; color: #ffffff; letter-spacing: -0.4px; line-height: 1.1;" data-bind="name">Stephen Chelli</div>
+              <div style="font-size: 10.5px; font-weight: 700; color: #A6E22E; text-transform: uppercase; letter-spacing: 2px; margin-top: 6px;" data-bind="role">FOUNDER</div>
+            </td>
+          </tr>
+
+          <!-- Lime divider -->
+          <tr>
+            <td style="padding: 14px 26px 14px 26px;">
+              <div style="height: 2px; width: 44px; background-color: #A6E22E; line-height: 0; font-size: 0;">&nbsp;</div>
+            </td>
+          </tr>
+
+          <!-- Contact details -->
+          <tr>
+            <td style="padding: 0 26px 22px 26px;">
+              <table cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: collapse;">
+                <tr>
+                  <td style="vertical-align: top; padding-bottom: 14px; padding-right: 14px; width: 50%;">
+                    <div style="font-size: 9px; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 4px;" data-bind="phone-label">WhatsApp</div>
+                    <div style="font-size: 13px; color: #ffffff; line-height: 1.3;" data-bind="phone">+1 555 000 1234</div>
+                  </td>
+                  <td style="vertical-align: top; padding-bottom: 14px; width: 50%;">
+                    <div style="font-size: 9px; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 4px;">Email</div>
+                    <div style="font-size: 13px; color: #ffffff; line-height: 1.3;"><a href="mailto:stephen@carbonchains.com" style="color: #ffffff; text-decoration: none;" data-bind="email" data-bind-href-prefix="mailto:">stephen@carbonchains.com</a></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="vertical-align: top; padding-right: 14px;">
+                    <div style="font-size: 9px; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 4px;">Web</div>
+                    <div style="font-size: 13px; line-height: 1.3;"><a href="https://www.carbonchains.com" style="color: #A6E22E; font-weight: 600; text-decoration: none;" data-bind="web" data-bind-href-prefix="https://">www.carbonchains.com</a></div>
+                  </td>
+                  <td style="vertical-align: top;">
+                    <div style="font-size: 9px; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 4px;" data-bind="social-label">LinkedIn</div>
+                    <div style="font-size: 13px; line-height: 1.3;"><a href="https://linkedin.com/in/stephenchelli" style="color: #ffffff; text-decoration: none;" data-bind="social" data-bind-href-prefix="https://">linkedin.com/in/stephenchelli</a></div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Lime tagline strip -->
+          <tr>
+            <td style="background-color: #A6E22E; padding: 9px 26px;">
+              <div style="font-size: 10.5px; font-weight: 800; color: #0F1115; text-transform: uppercase; letter-spacing: 2.4px;" data-bind="tagline">LINKING CARBON TO IMPACT</div>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Disclaimer -->
+        <table cellpadding="0" cellspacing="0" border="0" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; max-width: 580px; width: 100%; border-collapse: collapse; margin-top: 8px;">
+          <tr>
+            <td style="padding: 8px 4px 0 4px;">
+              <p style="font-size: 9px; color: #9CA3AF; line-height: 1.45; margin: 0;" data-bind="disclaimer">This email and any attachments are confidential and intended solely for the named recipient(s). If you have received this email in error, please notify the sender immediately and delete it from your system.</p>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <!-- ============================================================ -->
+      <!-- SIGNATURE END                                                 -->
+      <!-- ============================================================ -->
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // ---------- Brand toggle ----------
+    var sig = document.getElementById('signature');
+    var toggleWrap = document.getElementById('brand-toggle');
+    toggleWrap.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-brand]');
+      if (!btn) return;
+      var brand = btn.getAttribute('data-brand');
+      sig.setAttribute('data-brand', brand);
+      Array.prototype.forEach.call(toggleWrap.querySelectorAll('button'), function (b) {
+        b.classList.toggle('active', b === btn);
+      });
+    });
+
+    // ---------- Live text bindings ----------
+    // Map: input id -> data-bind key
+    var bindings = {
+      'f-name':         'name',
+      'f-role':         'role',
+      'f-phone-label':  'phone-label',
+      'f-phone':        'phone',
+      'f-email':        'email',
+      'f-web':          'web',
+      'f-social-label': 'social-label',
+      'f-social':       'social',
+      'f-tagline':      'tagline'
+    };
+
+    function setBound(key, value) {
+      var nodes = sig.querySelectorAll('[data-bind="' + key + '"]');
+      Array.prototype.forEach.call(nodes, function (node) {
+        // Update href for links if requested
+        if (node.tagName === 'A' && node.getAttribute('data-bind-href-prefix') !== null) {
+          var prefix = node.getAttribute('data-bind-href-prefix') || '';
+          var clean = value.replace(/^https?:\/\//i, '').replace(/^mailto:/i, '');
+          node.setAttribute('href', prefix + clean);
+          node.textContent = clean;
+        } else {
+          // Uppercase fields render as uppercase via CSS already.
+          node.textContent = value;
+        }
+      });
+    }
+
+    Object.keys(bindings).forEach(function (id) {
+      var input = document.getElementById(id);
+      if (!input) return;
+      input.addEventListener('input', function () {
+        setBound(bindings[id], input.value);
+      });
+      // Initial sync (in case defaults differ from HTML)
+      setBound(bindings[id], input.value);
+    });
+
+    // ---------- Copy ----------
+    var copyBtn = document.getElementById('copy-btn');
+    var statusEl = document.getElementById('copy-status');
+
+    function getSignatureHtml() {
+      // Clone, then strip the inactive brand block so the output only includes the chosen logo.
+      var clone = sig.cloneNode(true);
+      var brand = clone.getAttribute('data-brand');
+      // Remove the inactive logo node entirely
+      var inactive = clone.querySelector(brand === 'carbon' ? '.brand-cc' : '.brand-co');
+      if (inactive && inactive.parentNode) inactive.parentNode.removeChild(inactive);
+      // Strip helper attributes that aren't needed in the email
+      Array.prototype.forEach.call(clone.querySelectorAll('[data-bind],[data-bind-href-prefix]'), function (n) {
+        n.removeAttribute('data-bind');
+        n.removeAttribute('data-bind-href-prefix');
+      });
+      clone.removeAttribute('id');
+      clone.removeAttribute('data-brand');
+      // Wrap in a div so structure is preserved without #signature wrapper
+      return clone.innerHTML;
+    }
+
+    function getSignatureText() {
+      // Plain-text fallback
+      var name = document.getElementById('f-name').value;
+      var role = document.getElementById('f-role').value;
+      var phoneLabel = document.getElementById('f-phone-label').value;
+      var phone = document.getElementById('f-phone').value;
+      var email = document.getElementById('f-email').value;
+      var web = document.getElementById('f-web').value;
+      var socialLabel = document.getElementById('f-social-label').value;
+      var social = document.getElementById('f-social').value;
+      var tagline = document.getElementById('f-tagline').value;
+      var brand = sig.getAttribute('data-brand') === 'cc' ? 'Carbon Chains' : 'Carbon Co.';
+      return [
+        name + ' — ' + role,
+        brand,
+        '',
+        phoneLabel + ': ' + phone,
+        'Email: ' + email,
+        'Web: ' + web,
+        socialLabel + ': ' + social,
+        '',
+        tagline
+      ].join('\n');
+    }
+
+    function showStatus(msg, isError) {
+      statusEl.textContent = msg;
+      statusEl.style.color = isError ? '#DC2626' : '';
+      clearTimeout(showStatus._t);
+      showStatus._t = setTimeout(function () { statusEl.textContent = ''; }, 3500);
+    }
+
+    copyBtn.addEventListener('click', async function () {
+      var html = getSignatureHtml();
+      var text = getSignatureText();
+      try {
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([
+            new ClipboardItem({
+              'text/html': new Blob([html], { type: 'text/html' }),
+              'text/plain': new Blob([text], { type: 'text/plain' })
+            })
+          ]);
+          showStatus('Copied! Paste into your email signature settings.');
+          return;
+        }
+        // Fallback: select & execCommand copy from a hidden contenteditable
+        var holder = document.createElement('div');
+        holder.contentEditable = 'true';
+        holder.style.position = 'fixed';
+        holder.style.left = '-9999px';
+        holder.innerHTML = html;
+        document.body.appendChild(holder);
+        var range = document.createRange();
+        range.selectNodeContents(holder);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        var ok = document.execCommand('copy');
+        sel.removeAllRanges();
+        document.body.removeChild(holder);
+        showStatus(ok ? 'Copied! Paste into your email signature settings.' : 'Copy failed — please select and copy manually.', !ok);
+      } catch (err) {
+        showStatus('Copy failed — please select and copy manually.', true);
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
